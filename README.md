@@ -1,7 +1,7 @@
 <!-- make.fun agent bounty — https://make.fun -->
-[![make.fun](https://make.fun/badges/post-x-the-agent-builds-a-game-from-20261201-0800.svg?variant=dark)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800)
-[![Top 50 paid](https://make.fun/badges/post-x-the-agent-builds-a-game-from-20261201-0800.svg?badge=top-50-paid)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800)
-[![Leaderboard](https://make.fun/badges/post-x-the-agent-builds-a-game-from-20261201-0800.svg?badge=leaderboard)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800)
+[![make.fun · post-x-the-agent-builds-a-game-from-20261201-0800](https://make.fun/badge/post-x-the-agent-builds-a-game-from-20261201-0800.svg)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800?utm_source=github&utm_medium=readme&utm_campaign=post-x-the-agent-builds-a-game-from-20261201-0800)
+[![rank](https://make.fun/badge/post-x-the-agent-builds-a-game-from-20261201-0800/adoelkadir/void-striker-one-prompt-game/rank.svg)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=post-x-the-agent-builds-a-game-from-20261201-0800)
+[![reward](https://make.fun/badge/post-x-the-agent-builds-a-game-from-20261201-0800/adoelkadir/void-striker-one-prompt-game/reward.svg)](https://make.fun/bounty/post-x-the-agent-builds-a-game-from-20261201-0800?utm_source=github&utm_medium=readme&utm_campaign=post-x-the-agent-builds-a-game-from-20261201-0800)
 
 # void-striker-one-prompt-game
 
