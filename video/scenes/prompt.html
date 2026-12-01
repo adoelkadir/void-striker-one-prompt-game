@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>scene: the one prompt</title>
+<style>
+  html, body { margin:0; height:100%; background:#05050f; overflow:hidden;
+    font-family:"Segoe UI", system-ui, Arial, sans-serif; }
+  .stars { position:absolute; inset:0;
+    background-image:
+      radial-gradient(2px 2px at 10% 18%, #cfe9ff 60%, transparent 61%),
+      radial-gradient(1.6px 1.6px at 84% 10%, #8fa8d8 60%, transparent 61%),
+      radial-gradient(2px 2px at 92% 70%, #cfe9ff 60%, transparent 61%),
+      radial-gradient(1.5px 1.5px at 24% 84%, #8fa8d8 60%, transparent 61%),
+      radial-gradient(1.8px 1.8px at 58% 30%, #ffffff 60%, transparent 61%); }
+  .stage { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .chat { width:1240px; background:rgba(10,12,28,.92); border:1px solid #26355e; border-radius:22px;
+    box-shadow:0 30px 90px rgba(0,0,0,.6), 0 0 40px rgba(84,80,255,.15); padding:38px 44px 44px; }
+  .head { display:flex; align-items:center; gap:14px; padding-bottom:22px; border-bottom:1px solid #1d2947; }
+  .dot { width:15px; height:15px; border-radius:50%; }
+  .head .who { margin-left:12px; color:#8fa8d8; font-size:22px; letter-spacing:.06em; }
+  .row { display:flex; margin-top:30px; }
+  .row.me { justify-content:flex-end; }
+  .bubble { max-width:940px; padding:24px 28px; border-radius:20px; font-size:33px; line-height:1.45; }
+  .me .bubble { background:linear-gradient(135deg,#155e75,#1d4ed8); color:#eaf6ff; border-bottom-right-radius:6px;
+    box-shadow:0 8px 30px rgba(29,78,216,.35); min-height:96px; min-width:640px; }
+  .agent .bubble { background:#131a33; color:#c7d5f5; border:1px solid #26355e; border-bottom-left-radius:6px; }
+  .caret { display:inline-block; width:3px; height:1em; background:#a5f3fc; vertical-align:-0.12em;
+    animation:blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .hidden { opacity:0; transform:translateY(10px); }
+  .show { opacity:1; transform:none; transition:all .45s ease; }
+  .steps { margin-top:8px; font-size:27px; line-height:1.9; color:#9fb2d8; }
+  .steps .ok { color:#7dff8a; }
+  .typing i { display:inline-block; width:9px; height:9px; margin-right:6px; border-radius:50%; background:#7df9ff;
+    animation:tp 1s infinite; }
+  .typing i:nth-child(2) { animation-delay:.15s; } .typing i:nth-child(3) { animation-delay:.3s; }
+  @keyframes tp { 0%, 100% { opacity:.25; } 50% { opacity:1; } }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="stage">
+  <div class="chat">
+    <div class="head">
+      <span class="dot" style="background:#ff5470"></span>
+      <span class="dot" style="background:#ffe66d"></span>
+      <span class="dot" style="background:#7dff8a"></span>
+      <span class="who">adoel &rarr; his AI agent &nbsp;·&nbsp; one message, that's all it took</span>
+    </div>
+    <div class="row me"><div class="bubble"><span id="typed"></span><span class="caret" id="caret"></span></div></div>
+    <div class="row agent hidden" id="agentRow"><div class="bubble">
+      <div>On it. Building <b style="color:#7df9ff">VOID STRIKER</b> now — watch this.</div>
+      <div class="steps" id="steps"></div>
+      <div class="typing" id="typing"><i></i><i></i><i></i></div>
+    </div></div>
+  </div>
+</div>
+<script>
+const PROMPT = 'Build a neon space shooter in ONE HTML file: pilot a ship, blast meteors, score, lives, rising levels — playable in a browser.';
+const typed = document.getElementById('typed');
+const caret = document.getElementById('caret');
+let i = 0;
+function type() {
+  if (i <= PROMPT.length) {
+    typed.textContent = PROMPT.slice(0, i);
+    i++;
+    setTimeout(type, 26 + Math.random() * 30);
+  } else {
+    caret.style.display = 'none';
+    setTimeout(showAgent, 420);
+  }
+}
+function showAgent() {
+  document.getElementById('agentRow').classList.add('show');
+  const steps = document.getElementById('steps');
+  const lines = [
+    'writing game/void-striker.html — one file, zero assets',
+    'synthesising laser / explosion sounds with WebAudio',
+    'playtesting in a real browser — 0 console errors'
+  ];
+  lines.forEach((t, k) => setTimeout(() => {
+    const d = document.createElement('div');
+    d.innerHTML = '<span class="ok">✓</span> ' + t;
+    steps.appendChild(d);
+    if (k === lines.length - 1) document.getElementById('typing').style.display = 'none';
+  }, 650 * (k + 1)));
+}
+setTimeout(type, 500);
+</script>
+</body>
+</html>

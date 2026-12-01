@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>scene: code timelapse</title>
+<style>
+  html, body { margin:0; height:100%; background:#05050f; overflow:hidden;
+    font-family:"Consolas", "DejaVu Sans Mono", monospace; }
+  .stage { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .win { width:1560px; height:920px; background:#0a0d1f; border:1px solid #26355e; border-radius:16px;
+    box-shadow:0 30px 90px rgba(0,0,0,.65); display:flex; flex-direction:column; overflow:hidden; }
+  .bar { display:flex; align-items:center; gap:12px; padding:16px 20px; background:#0e1230; border-bottom:1px solid #1d2947; }
+  .dot { width:14px; height:14px; border-radius:50%; }
+  .tab { margin-left:14px; background:#131a33; color:#7df9ff; font-size:19px; padding:7px 16px; border-radius:8px 8px 0 0; }
+  .stat { margin-left:auto; color:#8fa8d8; font-size:19px; }
+  .stat b { color:#ffe66d; }
+  .view { flex:1; overflow:hidden; position:relative; }
+  pre { margin:0; padding:18px 22px; font-size:16.5px; line-height:1.5; color:#a9bce0; white-space:pre; }
+  .kw { color:#c792ea; } .str { color:#c3e88d; } .num { color:#f78c6c; } .com { color:#546e7a; font-style:italic; } .fn { color:#82aaff; }
+  .prog { height:8px; background:#131a33; }
+  .prog div { height:100%; width:0%; background:linear-gradient(90deg,#54f0ff,#a06bff); }
+  .done { position:absolute; right:26px; bottom:20px; background:rgba(8,20,14,.92); border:1px solid #2f7d4f;
+    color:#7dff8a; font-size:22px; padding:12px 20px; border-radius:12px; opacity:0; transition:opacity .4s; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="win">
+    <div class="bar">
+      <span class="dot" style="background:#ff5470"></span>
+      <span class="dot" style="background:#ffe66d"></span>
+      <span class="dot" style="background:#7dff8a"></span>
+      <span class="tab">void-striker.html</span>
+      <span class="stat" id="stat">writing… <b>0</b> lines</span>
+    </div>
+    <div class="view"><pre id="code"></pre><div class="done" id="done">✓ one file — game complete</div></div>
+    <div class="prog"><div id="fill"></div></div>
+  </div>
+</div>
+<script>
+(async () => {
+  const text = await (await fetch('../../game/void-striker.html')).text();
+  const lines = text.split('\n');
+  const total = lines.length;
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  // Single-pass tokenizer: one regex with alternation, so inserted <span> markup
+  // is never re-scanned (a naive chain of replaces corrupts its own attributes).
+  const TOKEN = /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(const|let|var|function|return|if|else|for|while|new|class|this|of|in|typeof)\b|(\b\d+(?:\.\d+)?\b)/gm;
+  const hl = s => esc(s).replace(TOKEN, (m, com, str, kw, num) =>
+    com ? '<span class="com">' + com + '</span>' :
+    str ? '<span class="str">' + str + '</span>' :
+    kw  ? '<span class="kw">' + kw + '</span>' :
+          '<span class="num">' + num + '</span>');
+  const pre = document.getElementById('code');
+  pre.innerHTML = lines.map(hl).join('\n');
+  const stat = document.getElementById('stat');
+  const fill = document.getElementById('fill');
+  const view = document.querySelector('.view');
+  const DUR = 5200, t0 = performance.now();
+  function step(now) {
+    const p = Math.min(1, (now - t0) / DUR);
+    const eased = 1 - Math.pow(1 - p, 2.2);
+    const maxScroll = pre.scrollHeight - view.clientHeight;
+    view.scrollTop = maxScroll * eased;
+    const shown = Math.round(total * eased);
+    stat.innerHTML = (p < 1 ? 'writing… ' : 'written: ') + '<b>' + shown + '</b> lines · 1 file · 0 assets';
+    fill.style.width = (p * 100).toFixed(1) + '%';
+    if (p < 1) requestAnimationFrame(step);
+    else document.getElementById('done').style.opacity = '1';
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

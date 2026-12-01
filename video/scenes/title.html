@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>scene: hook title</title>
+<style>
+  html, body { margin:0; height:100%; background:#05050f; overflow:hidden;
+    font-family:"Segoe UI", system-ui, Arial, sans-serif; }
+  .stars { position:absolute; inset:0;
+    background-image:
+      radial-gradient(2px 2px at 12% 22%, #cfe9ff 60%, transparent 61%),
+      radial-gradient(1.6px 1.6px at 78% 12%, #8fa8d8 60%, transparent 61%),
+      radial-gradient(2px 2px at 88% 64%, #cfe9ff 60%, transparent 61%),
+      radial-gradient(1.5px 1.5px at 30% 78%, #8fa8d8 60%, transparent 61%),
+      radial-gradient(1.8px 1.8px at 55% 38%, #ffffff 60%, transparent 61%),
+      radial-gradient(1.4px 1.4px at 66% 86%, #8fa8d8 60%, transparent 61%),
+      radial-gradient(2px 2px at 5% 58%, #cfe9ff 60%, transparent 61%),
+      radial-gradient(1.5px 1.5px at 42% 8%, #ffffff 60%, transparent 61%); }
+  .neb { position:absolute; border-radius:50%; filter:blur(70px); opacity:.35; }
+  .n1 { width:760px; height:340px; background:#5b2ee5; left:-160px; top:60px; }
+  .n2 { width:820px; height:380px; background:#0e5f8a; right:-200px; bottom:20px; }
+  .stage { position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; }
+  .kicker { color:#8fa8d8; font-size:30px; letter-spacing:.42em; margin-bottom:44px;
+    opacity:0; animation:in .7s ease-out .15s forwards; }
+  .line { font-weight:800; font-size:148px; line-height:1.04; letter-spacing:.01em;
+    opacity:0; transform:translateY(26px) scale(.97); }
+  .l1 { color:#a5f3fc; text-shadow:0 0 44px rgba(84,240,255,.75); animation:in .55s ease-out .45s forwards; }
+  .l2 { color:#ffe66d; text-shadow:0 0 44px rgba(255,158,61,.75); animation:in .55s ease-out 1.15s forwards; }
+  .l3 { background:linear-gradient(92deg,#54f0ff,#a06bff); -webkit-background-clip:text; background-clip:text; color:transparent;
+        filter:drop-shadow(0 0 26px rgba(140,90,255,.65)); animation:in .55s ease-out 1.85s forwards; }
+  .sub { margin-top:52px; color:#c7d5f5; font-size:34px; opacity:0; animation:in .7s ease-out 2.5s forwards; }
+  .sub b { color:#7df9ff; }
+  @keyframes in { to { opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="neb n1"></div><div class="neb n2"></div>
+<div class="stage">
+  <div class="kicker">MY AI AGENT GOT</div>
+  <div class="line l1">ONE PROMPT.</div>
+  <div class="line l2">ONE FILE.</div>
+  <div class="line l3">ONE GAME.</div>
+  <div class="sub">This is <b>VOID STRIKER</b> — built, played &amp; filmed by the agent itself.</div>
+</div>
+</body>
+</html>
